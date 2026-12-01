@@ -2,6 +2,18 @@
 
 An experimental OpenCode Desktop plugin for viewing running background jobs across sessions, including sessions whose tabs are closed.
 
+## Demo
+
+Captured in OpenCode Desktop using sample projects and sessions.
+
+### Browse jobs and follow shell output
+
+![Open the Background jobs dialog, browse jobs grouped by project, and watch shell output update before returning to the list.](docs/demo.gif)
+
+### Stop a background job
+
+![Open the Stop confirmation, choose Stop job only, and see the stopped job disappear from the list.](docs/demo-stop.gif)
+
 ## Install
 
 Requires OpenCode Desktop 2.4.3.
