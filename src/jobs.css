@@ -1,0 +1,287 @@
+[data-component="dialog-v2"][data-fit] [data-slot="dialog-container"]:has(.opencode-background-jobs) {
+  width: min(calc(100vw - 32px), 680px);
+}
+
+/* The SDK header still supplies the dialog's accessible name in the list view. */
+[data-slot="dialog-content"]:has(.background-jobs-list-view:not([hidden])) > [data-slot="dialog-header"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.opencode-background-jobs {
+  --jobs-text: var(--v2-text-text-base, var(--text-base));
+  --jobs-muted: color-mix(in srgb, var(--jobs-text) 64%, var(--text-weak));
+  --jobs-tint: color-mix(in srgb, var(--jobs-text) 5%, transparent);
+  color: var(--jobs-text);
+  font-size: 13px;
+}
+
+.opencode-background-jobs .background-jobs-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.opencode-background-jobs .background-jobs-detail-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.opencode-background-jobs .background-jobs-detail-task {
+  margin: 0 0 12px;
+  color: var(--jobs-muted);
+  overflow-wrap: anywhere;
+}
+
+.opencode-background-jobs .background-jobs-detail-task code {
+  font-family: ui-monospace, monospace;
+  white-space: pre-wrap;
+}
+
+.opencode-background-jobs .background-jobs-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 12px 0 8px;
+  border-bottom: 1px solid var(--border-weak-base);
+}
+
+.opencode-background-jobs .background-jobs-header-title {
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.opencode-background-jobs .background-jobs-header-status {
+  margin-inline-start: 6px;
+  color: var(--jobs-muted);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.opencode-background-jobs .background-jobs-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.opencode-background-jobs .background-jobs-count {
+  min-width: 24px;
+  padding: 2px 6px;
+  border-radius: 99px;
+  background: var(--jobs-tint);
+  color: var(--jobs-text);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.opencode-background-jobs .background-jobs-groups {
+  container-type: inline-size;
+  display: grid;
+  gap: 16px;
+}
+
+.opencode-background-jobs .background-jobs-group-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.opencode-background-jobs .background-jobs-group-title .background-jobs-count {
+  min-width: 20px;
+  padding: 1px 5px;
+  color: var(--jobs-muted);
+  font-size: 11px;
+}
+
+.opencode-background-jobs .background-jobs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--border-weak-base);
+  border-radius: 8px;
+}
+
+.opencode-background-jobs .background-jobs-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px 12px;
+}
+
+.opencode-background-jobs .background-jobs-row + .background-jobs-row {
+  border-top: 1px solid var(--border-weak-base);
+}
+
+.opencode-background-jobs .background-jobs-row-main {
+  min-width: 0;
+}
+
+.opencode-background-jobs .background-jobs-session {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  max-width: 100%;
+  padding: 0 4px;
+  margin-inline-start: -4px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.opencode-background-jobs .background-jobs-session:hover:not(:disabled),
+.opencode-background-jobs .background-jobs-session:focus-visible {
+  background: var(--jobs-tint);
+}
+
+.opencode-background-jobs .background-jobs-session:focus-visible {
+  outline: 2px solid var(--jobs-text);
+  outline-offset: -2px;
+}
+
+.opencode-background-jobs .background-jobs-session:disabled {
+  cursor: default;
+}
+
+.opencode-background-jobs .background-jobs-session:disabled .background-jobs-arrow {
+  visibility: hidden;
+}
+
+.opencode-background-jobs .background-jobs-session-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.opencode-background-jobs .background-jobs-arrow {
+  flex: none;
+  color: var(--jobs-muted);
+}
+
+.opencode-background-jobs .background-jobs-command {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--jobs-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.opencode-background-jobs .background-jobs-command > [aria-hidden] {
+  display: flex;
+  flex: none;
+}
+
+.opencode-background-jobs .background-jobs-kind {
+  flex: none;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.opencode-background-jobs .background-jobs-elapsed {
+  color: var(--jobs-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.opencode-background-jobs .background-jobs-task {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.opencode-background-jobs .background-jobs-shell {
+  font-family: ui-monospace, monospace;
+}
+
+.opencode-background-jobs .background-jobs-row-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.opencode-background-jobs .background-jobs-row-controls .background-jobs-elapsed {
+  margin-inline-end: 4px;
+}
+
+@container (max-width: 500px) {
+  .opencode-background-jobs .background-jobs-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.opencode-background-jobs .background-jobs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 6px 12px;
+  border-top: 1px solid var(--border-weak-base);
+}
+
+.opencode-background-jobs .background-jobs-output-note {
+  margin: 0 0 8px;
+  color: var(--jobs-muted);
+}
+
+.opencode-background-jobs.background-jobs-output-view {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+
+.opencode-background-jobs .background-jobs-output {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--border-weak-base);
+  border-radius: 8px;
+  background: var(--jobs-tint);
+  font: 12px/1.5 ui-monospace, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.opencode-background-jobs .background-jobs-output:focus-visible {
+  outline: 2px solid var(--jobs-text);
+  outline-offset: -2px;
+}
+
+.opencode-background-jobs .background-jobs-message {
+  margin: 0 0 12px;
+  padding: 12px;
+  border: 1px solid var(--border-weak-base);
+  border-radius: 8px;
+}

@@ -1,0 +1,36 @@
+{
+  "name": "opencode-background-jobs",
+  "version": "0.1.0",
+  "description": "View and manage running background jobs across OpenCode Desktop sessions.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/colus001/opencode-background-jobs.git"
+  },
+  "type": "module",
+  "files": [
+    "dist/gui-experimental.cjs"
+  ],
+  "exports": {
+    "./gui-experimental": "./dist/gui-experimental.cjs"
+  },
+  "scripts": {
+    "build": "vite build",
+    "prepack": "bun run build",
+    "release": "bun scripts/release.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.3"
+  },
+  "devDependencies": {
+    "solid-js": "^1.9.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0",
+    "vite-plugin-solid": "^2.11.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
