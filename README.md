@@ -1,5 +1,7 @@
 # OpenCode Background Jobs
 
+[![npm version](https://img.shields.io/npm/v/opencode-background-jobs?label=npm&logo=npm)](https://www.npmjs.com/package/opencode-background-jobs)
+
 An experimental OpenCode Desktop plugin for viewing running background jobs across sessions, including sessions whose tabs are closed.
 
 ## Demo
