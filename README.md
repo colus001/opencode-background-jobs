@@ -45,7 +45,7 @@ Open **Background jobs** from the Desktop title bar or **Open background jobs** 
 
 Elapsed time updates every second. The list shows a one-line shell command preview. **View output** shows the full command and up to 32 KiB of recent captured output in the same dialog, refreshed every two seconds while visible. **Back to jobs** returns to the list. For subagent jobs, **Open agent session** opens the child conversation.
 
-**Stop** offers two choices: **Stop job only** cancels the selected job, while **Stop job and agent** first interrupts the owning session's current agent turn so it doesn't retry the job. Both preserve the session and its history.
+**Stop** offers two choices: **Stop job only** cancels the selected job. **Stop job and agent** cancels the job and then interrupts the owning session's agent, including a turn started by the cancellation notice. Both preserve the session and its history.
 
 The view reads the desktop application's own server. Jobs from other connected servers and OS processes that aren't registered OpenCode jobs are not included. The OpenCode GUI plugin API and job API are experimental.
 

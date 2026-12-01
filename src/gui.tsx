@@ -4,6 +4,7 @@ import { batch, createMemo, createSignal, For, onCleanup, onMount, Show } from "
 import { createStore, reconcile } from "solid-js/store"
 import { elapsed, groupJobsByProject, jobTitle, shellPreview } from "./jobs"
 import { ShellOutput } from "./shell-output"
+import { stopBackgroundJob } from "./stop-job"
 import styles from "./jobs.css?inline"
 
 const icons = {
@@ -37,9 +38,9 @@ const labels = {
     stopping: "Stopping…",
     stopConfirm: "Stop this background job?",
     stopDescription: "The session’s agent may start the job again. To prevent that, you can also interrupt the agent’s current turn. The session and its history are kept.",
-    interruptError: "Couldn’t interrupt the session’s agent. Try again.",
+    interruptError: "The job was stopped, but the session’s agent couldn’t be interrupted. Try again.",
     stopError: "Couldn’t stop the job. Try again.",
-    stopAfterInterruptError: "The agent was interrupted, but the job couldn’t be stopped. Try stopping the job again.",
+    retryInterrupt: "Interrupt agent again",
   },
   ko: {
     title: "백그라운드 작업",
@@ -66,9 +67,9 @@ const labels = {
     stopping: "중지 중…",
     stopConfirm: "이 백그라운드 작업을 중지할까요?",
     stopDescription: "세션 에이전트가 작업을 다시 시작할 수 있습니다. 이를 막으려면 에이전트의 현재 응답도 함께 중단할 수 있습니다. 세션과 기록은 그대로 남습니다.",
-    interruptError: "세션 에이전트를 중단하지 못했습니다. 다시 시도해 주세요.",
+    interruptError: "작업은 중지했지만 세션 에이전트를 중단하지 못했습니다. 다시 시도해 주세요.",
     stopError: "작업을 중지하지 못했습니다. 다시 시도해 주세요.",
-    stopAfterInterruptError: "에이전트는 중단했지만 작업을 중지하지 못했습니다. 작업 중지를 다시 시도해 주세요.",
+    retryInterrupt: "에이전트 중단 재시도",
   },
 }
 
@@ -78,7 +79,7 @@ type JobDetail = {
   trigger: EventTarget | null
 } & ({ kind: "output"; directory?: string } | { kind: "stop"; sessionID: string })
 
-type StopError = "interruptError" | "stopError" | "stopAfterInterruptError"
+type StopError = "interruptError" | "stopError"
 
 function JobsView(props: { close: () => void }) {
   const ctx = usePlugin<{ icons: typeof icons }>()
@@ -158,29 +159,23 @@ function JobsView(props: { close: () => void }) {
 
   async function stopJob(view: Extract<JobDetail, { kind: "stop" }>, scope: "job" | "agent") {
     if (stopping()) return
-    const { id, sessionID } = view
-    if (!jobs.some((running) => running.id === id)) {
+    const retryInterrupt = stopError() === "interruptError"
+    if (!retryInterrupt && !jobs.some((running) => running.id === view.id)) {
       backToJobs()
       return
     }
     setStopping(scope)
-    setStopError(undefined)
-    let failure: StopError = "stopError"
+    if (!retryInterrupt) setStopError(undefined)
     try {
-      const client = ctx.client
-      if (scope === "agent") {
-        failure = "interruptError"
-        const { interrupted } = await client.session.interrupt({ sessionID, resume: false })
-        failure = interrupted ? "stopAfterInterruptError" : "stopError"
-      }
-      await client.experimental.job.cancel({ id })
+      const result = await stopBackgroundJob(ctx.client, view, retryInterrupt ? "agent-only" : scope)
       if (disposed) return
-      stopRevision++
-      setJobs(reconcile(jobs.filter((running) => running.id !== id)))
-      backToJobs()
-      void refresh()
-    } catch {
-      if (!disposed) setStopError(failure)
+      if (result !== "stopError" && !retryInterrupt) {
+        stopRevision++
+        setJobs(reconcile(jobs.filter((running) => running.id !== view.id)))
+        void refresh()
+      }
+      if (result === "stopped") backToJobs()
+      else setStopError(result)
     } finally {
       if (!disposed) setStopping(undefined)
     }
@@ -277,11 +272,13 @@ function JobsView(props: { close: () => void }) {
                   {(message) => <p class="background-jobs-message" role="alert">{ctx.t(message())}</p>}
                 </Show>
                 <div class="background-jobs-actions">
-                  <ctx.ui.Button disabled={!!stopping()} busy={stopping() === "job"} onClick={() => void stopJob(view, "job")}>
-                    {ctx.t(stopping() === "job" ? "stopping" : "stopOnly")}
-                  </ctx.ui.Button>
+                  <Show when={stopError() !== "interruptError"}>
+                    <ctx.ui.Button disabled={!!stopping()} busy={stopping() === "job"} onClick={() => void stopJob(view, "job")}>
+                      {ctx.t(stopping() === "job" ? "stopping" : "stopOnly")}
+                    </ctx.ui.Button>
+                  </Show>
                   <ctx.ui.Button variant="danger" disabled={!!stopping()} busy={stopping() === "agent"} onClick={() => void stopJob(view, "agent")}>
-                    {ctx.t(stopping() === "agent" ? "stopping" : "stopWithAgent")}
+                    {ctx.t(stopping() === "agent" ? "stopping" : stopError() === "interruptError" ? "retryInterrupt" : "stopWithAgent")}
                   </ctx.ui.Button>
                 </div>
               </>
