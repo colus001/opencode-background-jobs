@@ -6,7 +6,7 @@ An experimental OpenCode Desktop plugin for viewing running background jobs acro
 
 ## Demo
 
-Captured in OpenCode Desktop using sample projects and sessions.
+Captured with the previous Desktop 2.4.3 UI using sample projects and sessions. The native 2.6.3 dialog looks different.
 
 ### Browse jobs and follow shell output
 
@@ -18,7 +18,7 @@ Captured in OpenCode Desktop using sample projects and sessions.
 
 ## Install
 
-Requires OpenCode Desktop 2.4.3.
+Version 0.2.0 targets OpenCode Desktop 2.6.3 (GUI contract 1.21). If you're still using Desktop 2.4.3, pin `opencode-background-jobs@0.1.1`.
 
 ```sh
 opencode plugin add opencode-background-jobs
@@ -28,7 +28,7 @@ You can also add `"opencode-background-jobs"` to the global `plugins` list in `~
 
 ## Development
 
-Requires OpenCode Desktop 2.4.3 and Bun.
+Requires OpenCode Desktop 2.6.3 and Bun.
 
 ```sh
 bun install
@@ -37,7 +37,9 @@ bun test
 bun run build
 ```
 
-To load a development checkout, add its absolute directory to the global `plugins` list instead of the npm package name.
+The build writes `dist/opencode-background-jobs/plugin.toml`, a CommonJS `init.js` bundle, and English and Korean catalogs. To load a development checkout, add its absolute directory to the global `plugins` list instead of the npm package name. If already registered, keep the existing entry and reload the plugin after building. The generated `dist/opencode-background-jobs` folder can also be loaded directly as a local plugin.
+
+Under **Settings → Extensions → Plugins**, approve **Background Jobs** when prompted. The `server-write` capability allows the two confirmed stop actions. Desktop may ask for approval again after a rebuild.
 
 ## Usage
 
